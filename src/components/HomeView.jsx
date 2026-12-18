@@ -114,7 +114,7 @@ export default function HomeView({
           </button>
         </div>
         <img
-          src="/images/hero-shopper.jpg"
+          src={`${import.meta.env.BASE_URL}images/hero-shopper.jpg`}
           alt="Global Marketplace Shopper"
           className="hero-person-img"
         />
@@ -194,7 +194,7 @@ export default function HomeView({
           </button>
         </div>
         <img
-          src="/images/job-talent.jpg"
+          src={`${import.meta.env.BASE_URL}images/job-talent.jpg`}
           alt="Post Your Job"
           className="hero-person-img"
         />

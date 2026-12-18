@@ -59,7 +59,7 @@ export default function SplashView({ onComplete }) {
           }}
         >
           <img
-            src="/images/splash-globe.jpg"
+            src={`${import.meta.env.BASE_URL}images/splash-globe.jpg`}
             alt="GLOBIX Global Network"
             style={{
               width: '100%',
