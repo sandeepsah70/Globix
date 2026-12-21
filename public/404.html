@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLOBIX — Redirecting</title>
+    <script>
+      (function () {
+        var path = window.location.pathname || '';
+        if (path.indexOf('/admin') !== -1) {
+          var base = path.indexOf('/Globix/') !== -1 ? '/Globix/admin/' : '/admin/';
+          window.location.replace(base);
+        } else {
+          var rootBase = path.indexOf('/Globix/') !== -1 ? '/Globix/' : '/';
+          window.location.replace(rootBase);
+        }
+      })();
+    </script>
+  </head>
+  <body style="font-family: sans-serif; text-align: center; padding: 48px;">
+    <p>Redirecting to GLOBIX...</p>
+  </body>
+</html>

@@ -46,7 +46,14 @@ export default function App() {
     }
   })
 
-  const [jobs, setJobs] = useState(INITIAL_JOBS)
+  const [jobs, setJobs] = useState(() => {
+    try {
+      const saved = localStorage.getItem('globix_jobs_v1')
+      return saved ? JSON.parse(saved) : INITIAL_JOBS
+    } catch {
+      return INITIAL_JOBS
+    }
+  })
   const [appliedJobIds, setAppliedJobIds] = useState([])
   const [savedAdIds, setSavedAdIds] = useState([])
   const [chats, setChats] = useState(INITIAL_CHATS)
@@ -66,6 +73,14 @@ export default function App() {
       // ignore storage errors
     }
   }, [ads])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('globix_jobs_v1', JSON.stringify(jobs))
+    } catch {
+      // ignore storage errors
+    }
+  }, [jobs])
 
   const totalUnreadChats = chats.reduce((sum, c) => sum + (c.unread || 0), 0)
   const unreadNotifs = notifications.filter((n) => n.unread).length
@@ -428,6 +443,9 @@ export default function App() {
             })}
 
             <div style={{ marginTop: 'auto', borderTop: '1px solid #EEF2F8', paddingTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <a className="btn-primary" style={{ fontSize: '0.84rem' }} href={`${import.meta.env.BASE_URL}admin/`}>
+                Admin Console
+              </a>
               <button className="btn-outline" style={{ fontSize: '0.84rem' }} onClick={() => setStage('auth')}>
                 Login / Sign Up Screen
               </button>
@@ -443,7 +461,7 @@ export default function App() {
       <main className="main-container">
         {activeTab === 'home' && (
           <HomeView
-            ads={ads}
+            ads={ads.filter((a) => a.status !== 'Rejected')}
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
             selectedCategory={selectedCategory}
@@ -556,6 +574,7 @@ export default function App() {
             <button onClick={() => handleNavigate('jobs')} style={{ fontWeight: 600 }}>Jobs</button>
             <button onClick={() => handleNavigate('post-ad')} style={{ fontWeight: 600 }}>Post Free Ad</button>
             <button onClick={() => setStage('auth')} style={{ fontWeight: 600, color: '#0B63F6' }}>Login / Sign Up</button>
+            <a href={`${import.meta.env.BASE_URL}admin/`} style={{ fontWeight: 700, color: '#121C2D' }}>Admin Console</a>
           </div>
         </div>
       </footer>
