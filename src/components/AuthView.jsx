@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Mail, Lock, Eye, EyeOff, ArrowRight, User, Phone } from 'lucide-react'
+import { Mail, Lock, Eye, EyeOff, ArrowRight, User, Phone, ShieldCheck } from 'lucide-react'
 import GlobixLogo from './GlobixLogo'
 
-export default function AuthView({ onLoginSuccess }) {
+export default function AuthView({ onLoginSuccess, onOpenAdmin }) {
   const [mode, setMode] = useState('login') // 'login' | 'signup'
   const [identifier, setIdentifier] = useState('sandeep.sah@globix.io')
   const [fullName, setFullName] = useState('')
@@ -29,7 +29,7 @@ export default function AuthView({ onLoginSuccess }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '24px 16px',
+        padding: '20px 14px',
       }}
     >
       <div
@@ -37,7 +37,7 @@ export default function AuthView({ onLoginSuccess }) {
         style={{
           width: '100%',
           maxWidth: '430px',
-          padding: '32px 26px',
+          padding: '26px 20px',
           borderRadius: '26px',
           boxShadow: '0 20px 50px rgba(17, 35, 71, 0.08)',
         }}
@@ -308,6 +308,28 @@ export default function AuthView({ onLoginSuccess }) {
             {mode === 'login' ? 'Sign Up' : 'Login'}
           </button>
         </p>
+
+        {onOpenAdmin && (
+          <div style={{ marginTop: '16px', paddingTop: '14px', borderTop: '1px solid #EEF2F8', textAlign: 'center' }}>
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: '#111B2E',
+                color: '#FFFFFF',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                padding: '8px 16px',
+                borderRadius: '9999px',
+              }}
+            >
+              <ShieldCheck size={15} color="#7ED321" /> Open Admin Panel Login
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

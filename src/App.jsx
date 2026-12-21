@@ -249,6 +249,7 @@ export default function App() {
           setStage('app')
           setActiveTab('home')
         }}
+        onOpenAdmin={() => setActiveTab('admin')}
       />
     )
   }
@@ -337,6 +338,12 @@ export default function App() {
 
           {/* Right Actions */}
           <div className="desktop-actions">
+            <button
+              className="mobile-admin-pill"
+              onClick={() => handleNavigate('admin')}
+            >
+              <ShieldCheck size={14} color="#7ED321" /> Admin
+            </button>
             <button
               className="btn-primary desktop-post-btn"
               style={{ padding: '9px 16px', fontSize: '0.86rem' }}

@@ -30,12 +30,22 @@
   padding: 0;
 }
 
-html, body {
+html, body, #root {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-app);
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
+  touch-action: manipulation;
+}
+
+button, a, input, textarea, select {
+  touch-action: manipulation;
 }
 
 button, input, textarea, select {
@@ -186,8 +196,15 @@ a {
   outline: none;
   background: transparent;
   width: 100%;
-  font-size: 0.92rem;
+  min-width: 0;
+  font-size: 16px;
   color: var(--text-main);
+}
+
+@media (min-width: 768px) {
+  .search-input-box input {
+    font-size: 0.92rem;
+  }
 }
 
 .search-input-box input::placeholder {
@@ -199,8 +216,9 @@ a {
   max-width: 1240px;
   width: 100%;
   margin: 0 auto;
-  padding: 16px 16px 24px;
+  padding: 14px 14px 24px;
   flex: 1;
+  overflow-x: hidden;
 }
 
 @media (min-width: 768px) {
@@ -341,8 +359,8 @@ a {
 .quick-actions-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 20px 0 24px;
+  gap: 6px;
+  margin: 18px 0 22px;
 }
 
 @media (min-width: 768px) {
@@ -356,10 +374,11 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 10px 4px;
+  gap: 6px;
+  padding: 8px 2px;
   border-radius: var(--radius-md);
   transition: transform 0.15s ease;
+  min-width: 0;
 }
 
 .quick-action-btn:hover {
@@ -367,9 +386,9 @@ a {
 }
 
 .quick-action-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -417,11 +436,18 @@ a {
 /* Shop by Category Row */
 .shop-cat-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(84px, 1fr));
+  grid-template-columns: repeat(5, minmax(76px, 1fr));
   gap: 10px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   padding-bottom: 4px;
   margin-bottom: 22px;
+  width: 100%;
+}
+
+.shop-cat-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .shop-cat-card {
@@ -485,8 +511,8 @@ a {
 /* Marketplace Cards Grid */
 .listings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+  gap: 14px;
 }
 
 .listing-card {
@@ -583,13 +609,48 @@ a {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   align-items: center;
-  padding: 6px 8px 10px;
+  padding: 6px 8px calc(10px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -4px 20px rgba(17, 35, 71, 0.06);
+}
+
+.mobile-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  background: #111B2E;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
 }
 
 @media (min-width: 960px) {
   .bottom-nav {
     display: none;
+  }
+  .mobile-admin-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    max-width: 64%;
+  }
+  .hero-person-img {
+    width: 44%;
+  }
+  .categories-full-grid {
+    gap: 10px;
+  }
+  .category-tile {
+    padding: 14px 8px;
+  }
+  .category-tile-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.7rem;
   }
 }
 
@@ -737,6 +798,15 @@ a {
   outline: none;
   background: transparent;
   width: 100%;
-  font-size: 0.94rem;
+  min-width: 0;
+  font-size: 16px;
   color: var(--text-main);
+}
+
+@media (min-width: 768px) {
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 0.94rem;
+  }
 }

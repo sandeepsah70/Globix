@@ -106,7 +106,7 @@ export default function AdminAuth({ admins, onRegisterAdmin, onLoginSuccess, onE
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '24px 16px',
+        padding: '20px 14px',
       }}
     >
       <div
@@ -114,7 +114,7 @@ export default function AdminAuth({ admins, onRegisterAdmin, onLoginSuccess, onE
         style={{
           width: '100%',
           maxWidth: '460px',
-          padding: '30px 26px',
+          padding: '26px 20px',
           borderRadius: '26px',
           boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
           border: '1px solid rgba(255,255,255,0.12)',

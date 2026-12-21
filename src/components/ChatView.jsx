@@ -11,7 +11,9 @@ export default function ChatView({
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [draft, setDraft] = useState('')
-  const [mobileOpenThread, setMobileOpenThread] = useState(Boolean(activeChatId))
+  const [mobileOpenThread, setMobileOpenThread] = useState(
+    () => (typeof window !== 'undefined' ? window.innerWidth >= 860 : false)
+  )
 
   const filteredChats = chats.filter((c) =>
     c.name.toLowerCase().includes(query.trim().toLowerCase()) ||
@@ -354,11 +356,12 @@ export default function ChatView({
                 onChange={(e) => setDraft(e.target.value)}
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   border: '1.5px solid #E5ECF5',
                   borderRadius: '9999px',
                   padding: '10px 16px',
                   outline: 'none',
-                  fontSize: '0.9rem',
+                  fontSize: '16px',
                 }}
               />
               <button
