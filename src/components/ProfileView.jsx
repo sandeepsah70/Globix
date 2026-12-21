@@ -13,6 +13,7 @@ import {
   LogOut,
   X,
   CheckCircle2,
+  ShieldCheck,
 } from 'lucide-react'
 
 export default function ProfileView({
@@ -335,6 +336,55 @@ export default function ProfileView({
             </button>
           )
         })}
+      </div>
+
+      {/* Admin Panel Card below Seller Profile Menu */}
+      <div
+        style={{
+          marginTop: '18px',
+          background: 'linear-gradient(125deg, #111B2E 0%, #172B52 65%, #0B4AC2 100%)',
+          borderRadius: '18px',
+          padding: '18px 20px',
+          color: '#FFFFFF',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '14px',
+          boxShadow: '0 10px 26px rgba(17, 27, 46, 0.18)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div
+            style={{
+              width: '44px',
+              height: '44px',
+              borderRadius: '12px',
+              background: 'rgba(255,255,255,0.12)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <ShieldCheck size={22} color="#7ED321" />
+          </div>
+          <div>
+            <div style={{ fontWeight: 800, fontSize: '1rem' }}>Admin Panel</div>
+            <div style={{ fontSize: '0.8rem', color: '#CBD5E1' }}>
+              Login / Sign Up to manage Marketplace, Users &amp; Payouts
+            </div>
+          </div>
+        </div>
+
+        <button
+          className="btn-yellow"
+          style={{ padding: '9px 16px', fontSize: '0.85rem' }}
+          onClick={() => onNavigate('admin')}
+        >
+          <span>Admin Login</span>
+          <ArrowRight size={15} />
+        </button>
       </div>
 
       {/* Quick Demo Links (Switch Account / Replay Splash) */}

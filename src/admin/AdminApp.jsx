@@ -52,7 +52,7 @@ const INITIAL_PAYOUTS = [
   { id: 'PAY-9044', user: 'Tech World', method: 'Wise Transfer', amount: '$1,480.00', date: '21 Dec 2026', status: 'Completed' },
 ]
 
-export default function AdminApp() {
+export default function AdminApp({ onExitToSite } = {}) {
   const [admins, setAdmins] = useState(() => {
     try {
       const saved = localStorage.getItem('globix_admin_accounts_v1')
@@ -222,6 +222,7 @@ export default function AdminApp() {
         admins={admins}
         onRegisterAdmin={(newAdmin) => setAdmins((prev) => [...prev, newAdmin])}
         onLoginSuccess={handleLoginSuccess}
+        onExitToSite={onExitToSite}
       />
     )
   }
@@ -453,23 +454,44 @@ export default function AdminApp() {
         </nav>
 
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <a
-            href={import.meta.env.BASE_URL}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '7px',
-              padding: '9px 12px',
-              borderRadius: '10px',
-              background: 'rgba(255,255,255,0.08)',
-              color: '#E2E8F0',
-              fontSize: '0.82rem',
-              fontWeight: 600,
-            }}
-          >
-            <ExternalLink size={15} /> View Live Website
-          </a>
+          {onExitToSite ? (
+            <button
+              type="button"
+              onClick={onExitToSite}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '7px',
+                padding: '9px 12px',
+                borderRadius: '10px',
+                background: 'rgba(255,255,255,0.08)',
+                color: '#E2E8F0',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+              }}
+            >
+              <ExternalLink size={15} /> Back to Marketplace
+            </button>
+          ) : (
+            <a
+              href={import.meta.env.BASE_URL}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '7px',
+                padding: '9px 12px',
+                borderRadius: '10px',
+                background: 'rgba(255,255,255,0.08)',
+                color: '#E2E8F0',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+              }}
+            >
+              <ExternalLink size={15} /> View Live Website
+            </a>
+          )}
           <button
             onClick={handleLogout}
             style={{

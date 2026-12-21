@@ -22,7 +22,7 @@ export const DEFAULT_ADMIN = {
   createdAt: '2026-01-01',
 }
 
-export default function AdminAuth({ admins, onRegisterAdmin, onLoginSuccess }) {
+export default function AdminAuth({ admins, onRegisterAdmin, onLoginSuccess, onExitToSite }) {
   const [mode, setMode] = useState('login') // 'login' | 'signup'
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('admin@globix.io')
@@ -122,19 +122,36 @@ export default function AdminAuth({ admins, onRegisterAdmin, onLoginSuccess }) {
       >
         {/* Top bar */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-          <a
-            href={import.meta.env.BASE_URL}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              fontSize: '0.82rem',
-              fontWeight: 700,
-              color: '#5C6B82',
-            }}
-          >
-            <ArrowLeft size={15} /> Main Site
-          </a>
+          {onExitToSite ? (
+            <button
+              type="button"
+              onClick={onExitToSite}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                color: '#5C6B82',
+              }}
+            >
+              <ArrowLeft size={15} /> Back to Marketplace
+            </button>
+          ) : (
+            <a
+              href={import.meta.env.BASE_URL}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                color: '#5C6B82',
+              }}
+            >
+              <ArrowLeft size={15} /> Main Site
+            </a>
+          )}
           <span
             style={{
               display: 'inline-flex',

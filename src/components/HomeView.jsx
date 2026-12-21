@@ -11,6 +11,8 @@ import {
   MessageCircle,
   CheckCircle2,
   Tag,
+  ShieldCheck,
+  Crown,
 } from 'lucide-react'
 import { CATEGORIES, QUICK_ACTIONS, SHOP_BY_CATEGORY_IDS } from '../data/mockData'
 
@@ -431,6 +433,157 @@ export default function HomeView({
             })}
           </div>
         )}
+      </section>
+
+      {/* Top Verified Seller Profiles */}
+      <section style={{ marginTop: '34px' }}>
+        <div className="section-header">
+          <h2 className="section-title">Top Verified Sellers</h2>
+          <button
+            className="section-link"
+            onClick={() => onNavigate('profile')}
+          >
+            <span>Seller Dashboard</span>
+            <ArrowRight size={15} />
+          </button>
+        </div>
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+            gap: '14px',
+          }}
+        >
+          {[
+            { name: 'Sandeep Sah', role: 'Premium Seller · 124 Ads', emoji: '👨🏽‍💼', bg: '#DBEAFE', plan: 'Premium Plan' },
+            { name: 'Priya Sharma', role: 'Fashion Store · 48 Ads', emoji: '👩🏽', bg: '#FCE7F3', plan: 'Premium Plan' },
+            { name: 'Global Seller', role: 'Verified Merchant · 215 Ads', emoji: '🧑🏽‍💼', bg: '#E0E7FF', plan: 'Enterprise' },
+            { name: 'Tech World', role: 'Electronics Hub · 89 Ads', emoji: '🌐', bg: '#DCFCE7', plan: 'Partner Store' },
+          ].map((seller) => (
+            <div
+              key={seller.name}
+              className="card"
+              style={{
+                padding: '16px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div
+                  style={{
+                    width: '48px',
+                    height: '48px',
+                    borderRadius: '50%',
+                    background: seller.bg,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '1.5rem',
+                    flexShrink: 0,
+                  }}
+                >
+                  {seller.emoji}
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 800, fontSize: '0.94rem', color: '#121C2D' }}>
+                    <span>{seller.name}</span>
+                    <CheckCircle2 size={14} color="#0B63F6" />
+                  </div>
+                  <div style={{ fontSize: '0.76rem', color: '#5C6B82' }}>{seller.role}</div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '4px' }}>
+                <span
+                  style={{
+                    background: '#FEF3C7',
+                    color: '#92400E',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    padding: '3px 9px',
+                    borderRadius: '9999px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                  }}
+                >
+                  <Crown size={11} /> {seller.plan}
+                </span>
+                <button
+                  onClick={() => onOpenChatWithSeller(seller.name, 'Store Inquiry')}
+                  style={{
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    color: '#0B63F6',
+                    background: '#EAF2FF',
+                    padding: '5px 11px',
+                    borderRadius: '9999px',
+                  }}
+                >
+                  Message
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Admin Panel Section below Seller Profiles */}
+      <section style={{ marginTop: '24px' }}>
+        <div
+          style={{
+            background: 'linear-gradient(125deg, #111B2E 0%, #172B52 60%, #0B4AC2 100%)',
+            borderRadius: '22px',
+            padding: '24px',
+            color: '#FFFFFF',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '16px',
+            boxShadow: '0 14px 32px rgba(17, 27, 46, 0.2)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div
+              style={{
+                width: '54px',
+                height: '54px',
+                borderRadius: '16px',
+                background: 'rgba(255, 255, 255, 0.12)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <ShieldCheck size={28} color="#7ED321" />
+            </div>
+            <div>
+              <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.06em', color: '#7ED321', marginBottom: '2px' }}>
+                ADMINISTRATION
+              </div>
+              <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '1.22rem', fontWeight: 800 }}>
+                GLOBIX Admin Panel
+              </h2>
+              <p style={{ fontSize: '0.84rem', color: '#CBD5E1', marginTop: '2px' }}>
+                Login or Sign Up as Admin to manage Ads, Jobs, Sellers, Categories &amp; Payouts
+              </p>
+            </div>
+          </div>
+
+          <button
+            className="btn-yellow"
+            onClick={() => onNavigate('admin')}
+          >
+            <ShieldCheck size={17} />
+            <span>Admin Login</span>
+            <ArrowRight size={16} />
+          </button>
+        </div>
       </section>
     </div>
   )

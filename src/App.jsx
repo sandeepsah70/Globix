@@ -13,8 +13,10 @@ import {
   MapPin,
   CheckCircle2,
   Sparkles,
+  ShieldCheck,
 } from 'lucide-react'
 import GlobixLogo from './components/GlobixLogo'
+import AdminApp from './admin/AdminApp'
 import SplashView from './components/SplashView'
 import AuthView from './components/AuthView'
 import HomeView from './components/HomeView'
@@ -231,6 +233,10 @@ export default function App() {
     handleNavigate('chat')
   }
 
+  if (activeTab === 'admin') {
+    return <AdminApp onExitToSite={() => setActiveTab('home')} />
+  }
+
   if (stage === 'splash') {
     return <SplashView onComplete={() => setStage('auth')} />
   }
@@ -304,6 +310,12 @@ export default function App() {
                   {totalUnreadChats}
                 </span>
               )}
+            </button>
+            <button
+              className={`nav-pill-btn ${activeTab === 'admin' ? 'active' : ''}`}
+              onClick={() => handleNavigate('admin')}
+            >
+              <ShieldCheck size={16} /> Admin
             </button>
           </nav>
 
@@ -443,9 +455,9 @@ export default function App() {
             })}
 
             <div style={{ marginTop: 'auto', borderTop: '1px solid #EEF2F8', paddingTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <a className="btn-primary" style={{ fontSize: '0.84rem' }} href={`${import.meta.env.BASE_URL}admin/`}>
-                Admin Console
-              </a>
+              <button className="btn-primary" style={{ fontSize: '0.84rem' }} onClick={() => handleNavigate('admin')}>
+                <ShieldCheck size={16} /> Admin Panel Login
+              </button>
               <button className="btn-outline" style={{ fontSize: '0.84rem' }} onClick={() => setStage('auth')}>
                 Login / Sign Up Screen
               </button>
@@ -574,7 +586,7 @@ export default function App() {
             <button onClick={() => handleNavigate('jobs')} style={{ fontWeight: 600 }}>Jobs</button>
             <button onClick={() => handleNavigate('post-ad')} style={{ fontWeight: 600 }}>Post Free Ad</button>
             <button onClick={() => setStage('auth')} style={{ fontWeight: 600, color: '#0B63F6' }}>Login / Sign Up</button>
-            <a href={`${import.meta.env.BASE_URL}admin/`} style={{ fontWeight: 700, color: '#121C2D' }}>Admin Console</a>
+            <button onClick={() => handleNavigate('admin')} style={{ fontWeight: 700, color: '#121C2D' }}>Admin Panel</button>
           </div>
         </div>
       </footer>
